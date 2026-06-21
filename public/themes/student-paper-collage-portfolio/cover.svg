@@ -1,0 +1,26 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5EBDD"/>
+      <stop offset="1" stop-color="#EFE2CC"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#6B4525" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" rx="24" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1152" height="627" rx="20" fill="#FFFFFF" fill-opacity=".24"/>
+  <g opacity=".16">
+    <circle cx="120" cy="110" r="200" fill="#fff"/>
+    <circle cx="1040" cy="140" r="160" fill="#fff"/>
+    <circle cx="920" cy="540" r="220" fill="#D3121B" fill-opacity=".06"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="85" y="140" width="180" height="220" rx="3" transform="rotate(-12 85 140)" fill="#F7F2E8"/>
+    <rect x="930" y="285" width="180" height="220" rx="3" transform="rotate(13 930 285)" fill="#F7F2E8"/>
+    <rect x="410" y="255" width="360" height="250" rx="18" fill="#FFF9F0"/>
+  </g>
+  <text x="600" y="365" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="140" font-weight="800" fill="#D3121B" letter-spacing="-10">portfolio</text>
+  <text x="96" y="604" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#D3121B" letter-spacing="2">@REALLYGREATSITE</text>
+  <text x="948" y="92" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#D3121B" letter-spacing="1">PAPER COLLAGE</text>
+</svg>

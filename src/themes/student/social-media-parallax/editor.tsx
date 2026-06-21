@@ -29,8 +29,8 @@ export function Editor({ data, onChange }: EditorProps) {
     try {
       const url = await uploadToCloudinary(file);
       updateProfile("avatar", url);
-    } catch {
-      alert("Upload failed. Please try again.");
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Upload failed. Please try again.");
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -50,8 +50,8 @@ export function Editor({ data, onChange }: EditorProps) {
       const items = [...d[section]];
       items[index] = { ...items[index], image: url };
       onChange({ ...d, [section]: items });
-    } catch {
-      alert("Upload failed.");
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Upload failed.");
     } finally {
       setUploading(false);
     }

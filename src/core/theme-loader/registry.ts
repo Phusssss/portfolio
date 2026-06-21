@@ -10,6 +10,10 @@ export function registerAllThemes() {
     () => import("@/themes/student/social-media-parallax").then((m) => m.default)
   );
   registerTheme(
+    "student-paper-collage-portfolio",
+    () => import("@/themes/student/paper-collage-portfolio").then((m) => m.default)
+  );
+  registerTheme(
     "student-automotive-tech-modern",
     () => import("@/themes/student/automotive-tech-modern").then((m) => m.default)
   );

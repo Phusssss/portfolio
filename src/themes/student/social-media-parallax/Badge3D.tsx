@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { Canvas, extend, useFrame } from "@react-three/fiber";
+import { Canvas, extend, useFrame, useThree } from "@react-three/fiber";
 import {
   useGLTF,
   useTexture,
@@ -70,23 +70,45 @@ interface Badge3DProps {
 }
 
 export function Badge3D({ name, title, email, avatarUrl }: Badge3DProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [cameraZoom, setCameraZoom] = useState(1);
+  const [containerWidth, setContainerWidth] = useState(1200);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const w = entry.contentRect.width;
+        setContainerWidth(w);
+        // Reference: scene designed for ~1000px container width
+        // Zoom adjusts to keep card proportionate on any screen size
+        setCameraZoom(Math.max(0.28, Math.min(w / 1000, 0.85)));
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   function stopProp(e: React.PointerEvent) {
     e.stopPropagation();
   }
 
   return (
     <div
-      style={{ width: "100vw", height: "100vh", position: "fixed", top: 0, left: 0, zIndex: 200, pointerEvents: "none" }}
+      ref={containerRef}
+      style={{ position: "absolute", inset: 0, zIndex: 50 }}
       onPointerDown={stopProp}
       onPointerMove={stopProp}
       onPointerUp={stopProp}
     >
       <Canvas
-        camera={{ position: [0, 0, 15], fov: 25 }}
+        camera={{ position: [0, 0, 13], fov: 24, zoom: cameraZoom }}
         style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", backgroundColor: "transparent", pointerEvents: "auto" }}
         gl={{ alpha: true, antialias: true }}
       >
         <ambientLight intensity={Math.PI} />
+        <ResponsiveCamera containerWidth={containerWidth} />
         <Physics
           debug={false}
           interpolate
@@ -106,6 +128,22 @@ export function Badge3D({ name, title, email, avatarUrl }: Badge3DProps) {
       </Canvas>
     </div>
   );
+}
+
+/** Adjusts the 3D camera to center the card on narrow viewports. */
+function ResponsiveCamera({ containerWidth }: { containerWidth: number }) {
+  const { camera } = useThree();
+
+  useEffect(() => {
+    // Shift camera left on mobile so the card (anchored at x=-1.5) appears centered
+    const isNarrow = containerWidth < 768;
+    const targetX = isNarrow ? -0.8 : 0;
+    camera.position.x = targetX;
+    camera.lookAt(targetX, 0, 0);
+    camera.updateProjectionMatrix();
+  }, [containerWidth, camera]);
+
+  return null;
 }
 
 function Band(props: Badge3DProps) {
@@ -140,10 +178,10 @@ function Band(props: Badge3DProps) {
       ])
   );
 
-  useRopeJoint(fixed, j1, [[0, 0, 0], [0, 0, 0], 1]);
-  useRopeJoint(j1, j2, [[0, 0, 0], [0, 0, 0], 1]);
-  useRopeJoint(j2, j3, [[0, 0, 0], [0, 0, 0], 1]);
-  useSphericalJoint(j3, card, [[0, 0, 0], [0, 1.45, 0]]);
+  useRopeJoint(fixed, j1, [[-1, 0, 0], [0, 0, 0], 2.5]);
+  useRopeJoint(j1, j2, [[0, 0, 0], [0, 0, 0], 2.5]);
+  useRopeJoint(j2, j3, [[0, 0, 0], [0, 0, 0], 2.5]);
+  useSphericalJoint(j3, card, [[0, 0, 0], [0, 2.1, 0]]);
 
   useEffect(() => {
     if (hovered) {
@@ -196,7 +234,7 @@ function Band(props: Badge3DProps) {
 
   return (
     <>
-      <group position={[-3, 5, 0]}>
+      <group position={[-1.5, 8, 0]}>
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
         <RigidBody position={[0.5, 0, 0]} ref={j1} {...segmentProps}>
           <BallCollider args={[0.1]} />
@@ -216,7 +254,7 @@ function Band(props: Badge3DProps) {
         >
           <CuboidCollider args={[CARD_W / 2, CARD_H / 2, 0.03]} />
           <group
-            scale={2.25}
+            scale={2.8}
             position={[0, -1.25, -0.05]}
             onPointerOver={() => hover(true)}
             onPointerOut={() => hover(false)}
@@ -390,7 +428,7 @@ function Band(props: Badge3DProps) {
       {/* Tag on rope */}
       <group ref={tagRef}>
         <Text
-          position={[0, 0, 0.01]}
+          position={[-1, 0, 0.01]}
           fontSize={0.08}
           color="#ffffff"
           anchorX="center"

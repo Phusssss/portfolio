@@ -1,0 +1,6 @@
+- [ ] Update hero title to render letter-by-letter spans for “portfolio”
+- [ ] Add CSS for letter-by-letter reveal when hero is visible
+- [ ] Add CSS for avatar image reveal from bottom to top when hero is visible
+- [ ] Update JSX to add wrapper/class around center avatar image
+- [ ] Keep existing IntersectionObserver behavior (visibleSections) to trigger animations
+- [ ] Sanity-check formatting/TypeScript build
