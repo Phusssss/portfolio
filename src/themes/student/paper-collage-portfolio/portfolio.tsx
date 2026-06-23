@@ -1,148 +1,10 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { PortfolioProps } from "@/types";
-import paperBackground from "./s.jpg";
-import whoAmIBg from "./s.png";
+import whoAmIBg from "./assets/whoami-background.png";
 import { PaperCollageData, defaultData } from "./types";
-
-type SocialKey = keyof PaperCollageData["social"];
-type MediaKey = "camera" | "video" | "mic" | "megaphone" | "broadcast" | "calendar";
-
-function SocialIcon({ type }: { type: SocialKey }) {
-  switch (type) {
-    case "instagram":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "tiktok":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M14 3v10.2a4.2 4.2 0 1 1-3-4.02" />
-          <path d="M14 3c.9 2.3 2.7 4.1 5 4.7" />
-        </svg>
-      );
-    case "youtube":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="3" y="6" width="18" height="12" rx="4" />
-          <path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "linkedin":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="3" y="3" width="18" height="18" rx="3" />
-          <path d="M8 10v6" />
-          <path d="M8 7.5v.2" />
-          <path d="M12 16v-3.2c0-1.2.7-2.1 1.9-2.1 1 0 1.6.7 1.6 2.1V16" />
-        </svg>
-      );
-    case "twitter":
-    default:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M20 7.5c-.6.3-1.3.5-2 .6a3.2 3.2 0 0 0-5.6 2.2v1a9 9 0 0 1-6.5-3.3s-3.5 7 4.5 10a10 10 0 0 1-6 1.5c8 4.4 17.5-1.6 17.5-10v-.5c.7-.5 1.3-1.2 1.7-2z" />
-        </svg>
-      );
-  }
-}
-
-function MediaIcon({ type }: { type: MediaKey }) {
-  switch (type) {
-    case "camera":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M4 7h4l2-2h4l2 2h4v11H4z" />
-          <circle cx="12" cy="13" r="3.5" />
-        </svg>
-      );
-    case "video":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="3" y="6" width="13" height="12" rx="2" />
-          <path d="M16 10l5-3v10l-5-3z" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "mic":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="9" y="3" width="6" height="12" rx="3" />
-          <path d="M5 12a7 7 0 0 0 14 0" />
-          <path d="M12 19v2" />
-        </svg>
-      );
-    case "megaphone":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M3 13l12-6v10L3 11z" />
-          <path d="M15 8l5-2v12l-5-2" />
-          <path d="M7 14l1.5 5" />
-        </svg>
-      );
-    case "broadcast":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="12" cy="12" r="2" />
-          <path d="M7 12a5 5 0 0 1 10 0" />
-          <path d="M4 12a8 8 0 0 1 16 0" />
-          <path d="M12 6v-2" />
-        </svg>
-      );
-    case "calendar":
-    default:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="3" y="5" width="18" height="16" rx="2" />
-          <path d="M8 3v4M16 3v4M3 9h18" />
-        </svg>
-      );
-  }
-}
-
-function Tape({ className = "" }: { className?: string }) {
-  return <div className={`pc-tape ${className}`} aria-hidden="true" />;
-}
-
-function Polaroid({
-  src,
-  title,
-  subtitle,
-  rotate,
-  align = "center",
-  className = "",
-}: {
-  src: string;
-  title: string;
-  subtitle: string;
-  rotate: number;
-  align?: "left" | "center" | "right";
-  className?: string;
-}) {
-  return (
-    <div className={`pc-polaroid ${className}`.trim()} style={{ "--pc-rotate": `${rotate}deg` } as CSSProperties}>
-      <Tape className="pc-polaroid-tape-top" />
-      <Tape className="pc-polaroid-tape-bottom" />
-      <div className="pc-polaroid-frame">
-        <img
-          src={src}
-          alt={title}
-          className="pc-polaroid-image"
-          style={{ objectPosition: align === "left" ? "22% center" : align === "right" ? "78% center" : "center center" }}
-        />
-      </div>
-      <div className="pc-polaroid-caption">
-        <div className="pc-polaroid-title">{title}</div>
-        <div className="pc-polaroid-subtitle">{subtitle}</div>
-      </div>
-    </div>
-  );
-}
+import { HeroSection, WhoAmISection, SkillsSection, ProjectSection } from "./components";
 
 export function Portfolio({ data }: PortfolioProps) {
   const d: PaperCollageData = {
@@ -158,27 +20,16 @@ export function Portfolio({ data }: PortfolioProps) {
     whoAmI: { ...defaultData.whoAmI, ...(data?.whoAmI || {}) },
   };
 
-  const leftHeroImage = d.heroImages.left || d.profile.avatar || "/assets/images/avatar.jpg";
-  const centerHeroImage = d.heroImages.center || d.profile.avatar || "/assets/images/avatar.jpg";
-  const rightHeroImage = d.heroImages.right || d.profile.avatar || "/assets/images/avatar.jpg";
-  const socialEntries = (["instagram", "tiktok", "youtube", "linkedin", "twitter"] as SocialKey[])
-    .filter((key) => Boolean(d.social[key]))
-    .map((key) => ({ key, href: d.social[key] }));
-  const mediaIcons: MediaKey[] = ["camera", "video", "mic", "megaphone", "broadcast", "calendar"];
-  const heroRef = useRef<HTMLElement | null>(null);
-  const [whoPhoto1, setWhoPhoto1] = useState(d.whoAmI.photo1 || "");
-  const [whoPhoto2, setWhoPhoto2] = useState(d.whoAmI.photo2 || "");
-  const whoFile1Ref = useRef<HTMLInputElement>(null);
-  const whoFile2Ref = useRef<HTMLInputElement>(null);
+  const sections = [
+    { id: "skills", label: "02 SKILLS", title: "Tools and strengths", description: "A compact overview of what lives inside this scrapbook." },
+  ];
 
-  const handleWhoUpload = (setter: (v: string) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setter(URL.createObjectURL(file));
-  };
+  const heroRef = useRef<HTMLElement | null>(null);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const visibleRef = useRef<Set<number>>(new Set());
   const decoRef = useRef<HTMLImageElement | null>(null);
+
+  const activeHandle = `@${d.profile.name.toLowerCase().replace(/\s+/g, "").toUpperCase().slice(0, 16) || "REALLYGREATSITE"}`;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -203,14 +54,13 @@ export function Portfolio({ data }: PortfolioProps) {
     return () => observer.disconnect();
   }, []);
 
-  // Re-sync visible classes after any React re-render (e.g. photo upload)
   useLayoutEffect(() => {
     sectionRefs.current.forEach((el) => {
       if (!el) return;
       const idx = Number(el.dataset.section);
       el.classList.toggle("visible", visibleRef.current.has(idx));
     });
-  });
+  }, []);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -243,7 +93,6 @@ export function Portfolio({ data }: PortfolioProps) {
     };
   }, []);
 
-  // Parallax for section 2 decorative image
   useEffect(() => {
     const deco = decoRef.current;
     const content = sectionRefs.current[2];
@@ -257,14 +106,9 @@ export function Portfolio({ data }: PortfolioProps) {
         raf = requestAnimationFrame(() => {
           const rect = content.getBoundingClientRect();
           const viewH = window.innerHeight;
-          const centerY = rect.top + rect.height / 2;
-          const viewCenter = viewH / 2;
-          const offset = (centerY - viewCenter) / viewH;
-          // Map offset to -15px to 15px parallax
-          const parallaxY = offset * -15;
-          const parallaxX = offset * 8;
-          deco.style.setProperty("--pc-deco-y", `${parallaxY}px`);
-          deco.style.setProperty("--pc-deco-x", `${parallaxX}px`);
+          const progress = Math.max(0, Math.min(1, 1 - rect.top / viewH));
+          deco.style.setProperty("--pc-deco-x", `${progress * 20}px`);
+          deco.style.setProperty("--pc-deco-y", `${progress * -20}px`);
           ticking = false;
         });
         ticking = true;
@@ -272,44 +116,16 @@ export function Portfolio({ data }: PortfolioProps) {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
     return () => {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
   }, []);
 
-  const sections = [
-    {
-      id: "skills",
-      label: "02 SKILLS",
-      title: "Tools and strengths",
-      description: "A compact overview of what lives inside this scrapbook.",
-    },
-    {
-      id: "timeline",
-      label: "03 TIMELINE",
-      title: "Research, activities, and experience",
-      description: "Selected moments arranged like notes on a corkboard.",
-    },
-    {
-      id: "contact",
-      label: "04 CONTACT",
-      title: "Let's make something memorable",
-      description: "Ready to connect across school, work, or creative collaborations.",
-    },
-  ];
-
-  const activeHandle = `@${(d.profile.name || "REALLYGREATSITE")
-    .replace(/[^a-zA-Z0-9]+/g, "")
-    .toUpperCase()
-    .slice(0, 16) || "REALLYGREATSITE"}`;
-
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Permanent+Marker&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Permanent+Marker&family=Cormorant+Garamond:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Karla:wght@400&family=JetBrains+Mono:wght@500&display=swap');
 
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -373,31 +189,11 @@ export function Portfolio({ data }: PortfolioProps) {
           font-weight: 700;
         }
 
-        .pc-brand {
-          color: #d3121b;
-          pointer-events: auto;
-        }
-
-        .pc-nav-links {
-          display: flex;
-          gap: 1rem;
-          pointer-events: auto;
-        }
-
-        .pc-nav-links a {
-          color: rgba(39, 26, 18, .55);
-          text-decoration: none;
-        }
-
-        .pc-nav-links a:hover {
-          color: #d3121b;
-        }
-
-        .pc-shell {
-          width: 100%;
-          max-width: none;
-          margin: 0;
-        }
+        .pc-brand { color: #d3121b; pointer-events: auto; }
+        .pc-nav-links { display: flex; gap: 1rem; pointer-events: auto; }
+        .pc-nav-links a { color: rgba(39, 26, 18, .55); text-decoration: none; }
+        .pc-nav-links a:hover { color: #d3121b; }
+        .pc-shell { width: 100%; max-width: none; margin: 0; }
 
         .pc-hero {
           position: relative;
@@ -483,10 +279,7 @@ export function Portfolio({ data }: PortfolioProps) {
           opacity: 0;
           transform: translate(var(--pc-lx,0px),var(--pc-ly,0px)) rotate(var(--pc-lr,0deg)) scaleX(.96);
           filter: blur(3px);
-          transition:
-            opacity .7s cubic-bezier(.2,.8,.2,1),
-            transform .7s cubic-bezier(.2,.8,.2,1),
-            filter .7s cubic-bezier(.2,.8,.2,1);
+          transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1), filter .7s cubic-bezier(.2,.8,.2,1);
           will-change: transform, opacity;
         }
 
@@ -500,9 +293,7 @@ export function Portfolio({ data }: PortfolioProps) {
           position: relative;
           transform: translateY(80px) scale(.92);
           opacity: 0;
-          transition:
-            opacity .7s cubic-bezier(.2,.8,.2,1),
-            transform .8s cubic-bezier(.25,.1,.25,1);
+          transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.25,.1,.25,1);
           will-change: transform, opacity;
         }
 
@@ -528,9 +319,7 @@ export function Portfolio({ data }: PortfolioProps) {
           z-index: 4;
         }
 
-        .pc-center-note::before {
-          content: none;
-        }
+        .pc-center-note::before { content: none; }
 
         .pc-cutout {
           position: relative;
@@ -542,9 +331,7 @@ export function Portfolio({ data }: PortfolioProps) {
           overflow: visible;
         }
 
-        .pc-cutout::before {
-          content: none;
-        }
+        .pc-cutout::before { content: none; }
 
         .pc-cutout img {
           width: 100%;
@@ -561,9 +348,7 @@ export function Portfolio({ data }: PortfolioProps) {
           width: min(230px, 20vw);
           background: #f8f4eb;
           border: 1px solid rgba(84, 56, 30, .08);
-          box-shadow:
-            0 18px 30px rgba(63, 39, 16, .14),
-            0 2px 0 rgba(255,255,255,.45) inset;
+          box-shadow: 0 18px 30px rgba(63, 39, 16, .14), 0 2px 0 rgba(255,255,255,.45) inset;
           padding: 16px 16px 22px;
           border-radius: 2px;
           transform: rotate(var(--pc-rotate));
@@ -583,18 +368,8 @@ export function Portfolio({ data }: PortfolioProps) {
           opacity: .92;
         }
 
-        .pc-polaroid::before {
-          top: -12px;
-          left: 18px;
-          transform: rotate(16deg);
-        }
-
-        .pc-polaroid::after {
-          bottom: -16px;
-          right: 20px;
-          transform: rotate(-8deg);
-          width: 118px;
-        }
+        .pc-polaroid::before { top: -12px; left: 18px; transform: rotate(16deg); }
+        .pc-polaroid::after { bottom: -16px; right: 20px; transform: rotate(-8deg); width: 118px; }
 
         .pc-polaroid-frame {
           width: 100%;
@@ -612,10 +387,7 @@ export function Portfolio({ data }: PortfolioProps) {
           filter: saturate(.86) contrast(1.02);
         }
 
-        .pc-polaroid-caption {
-          margin-top: .85rem;
-          text-align: center;
-        }
+        .pc-polaroid-caption { margin-top: .85rem; text-align: center; }
 
         .pc-polaroid-title {
           font-size: .72rem;
@@ -632,16 +404,8 @@ export function Portfolio({ data }: PortfolioProps) {
           font-weight: 600;
         }
 
-        .pc-polaroid-left {
-          left: 2.8%;
-          top: 11.8%;
-          transform-origin: center center;
-        }
-
-        .pc-polaroid-right {
-          right: 3%;
-          top: 48.5%;
-        }
+        .pc-polaroid-left { left: 2.8%; top: 11.8%; transform-origin: center center; }
+        .pc-polaroid-right { right: 3%; top: 48.5%; }
 
         .pc-mini-label {
           position: absolute;
@@ -692,10 +456,7 @@ export function Portfolio({ data }: PortfolioProps) {
           transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
         }
 
-        .pc-social-pill svg {
-          width: 18px;
-          height: 18px;
-        }
+        .pc-social-pill svg { width: 18px; height: 18px; }
 
         .pc-social-pill:hover {
           transform: translateY(-2px) rotate(-2deg);
@@ -718,10 +479,7 @@ export function Portfolio({ data }: PortfolioProps) {
           z-index: 4;
         }
 
-        .pc-media-sticker svg {
-          width: 24px;
-          height: 24px;
-        }
+        .pc-media-sticker svg { width: 24px; height: 24px; }
 
         .pc-media-camera { left: 4.5%; top: 28%; transform: rotate(-12deg); }
         .pc-media-video { right: 11%; top: 26%; transform: rotate(8deg); }
@@ -742,18 +500,8 @@ export function Portfolio({ data }: PortfolioProps) {
           clip-path: polygon(4% 14%, 95% 4%, 100% 82%, 6% 100%, 0% 26%);
         }
 
-        .pc-polaroid-tape-top {
-          top: -16px;
-          left: 28px;
-          transform: rotate(12deg);
-        }
-
-        .pc-polaroid-tape-bottom {
-          bottom: -14px;
-          left: 52px;
-          transform: rotate(-7deg);
-          width: 102px;
-        }
+        .pc-polaroid-tape-top { top: -16px; left: 28px; transform: rotate(12deg); }
+        .pc-polaroid-tape-bottom { bottom: -14px; left: 52px; transform: rotate(-7deg); width: 102px; }
 
         .pc-marker-note {
           position: absolute;
@@ -791,18 +539,12 @@ export function Portfolio({ data }: PortfolioProps) {
           animation: pc-deco-float 8s ease-in-out infinite;
         }
 
-        .pc-content .pc-footer {
-          margin-top: auto;
-        }
+        .pc-content .pc-footer { margin-top: auto; }
 
         .pc-content .pc-card-section {
           opacity: 0;
           transform: translateY(24px) scale(.97);
-          transition:
-            opacity .5s cubic-bezier(.2,.8,.2,1),
-            transform .5s cubic-bezier(.2,.8,.2,1),
-            box-shadow .3s ease,
-            border-color .3s ease;
+          transition: opacity .5s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease;
         }
 
         .pc-content.visible .pc-card-section {
@@ -820,7 +562,6 @@ export function Portfolio({ data }: PortfolioProps) {
           transform: translateY(-2px);
         }
 
-        /* Stagger chip entrance inside visible cards */
         .pc-content.visible .pc-card-section .pc-chip {
           animation: pc-chip-pop .4s cubic-bezier(.34,1.56,.64,1) both;
         }
@@ -834,7 +575,6 @@ export function Portfolio({ data }: PortfolioProps) {
         .pc-content.visible .pc-card-section .pc-chip:nth-child(7) { animation-delay: .35s; }
         .pc-content.visible .pc-card-section .pc-chip:nth-child(8) { animation-delay: .4s; }
 
-        /* Stagger timeline note entrance */
         .pc-content.visible .pc-card-section .pc-note {
           animation: pc-fade-up .5s cubic-bezier(.2,.8,.2,1) both;
         }
@@ -863,10 +603,7 @@ export function Portfolio({ data }: PortfolioProps) {
           pointer-events: none;
         }
 
-        .pc-section-label {
-          color: #d3121b;
-          margin-bottom: .6rem;
-        }
+        .pc-section-label { color: #d3121b; margin-bottom: .6rem; }
 
         .pc-section-title {
           margin: 0;
@@ -889,16 +626,15 @@ export function Portfolio({ data }: PortfolioProps) {
           min-height: 100vh;
           background: #f6efe1 url(${whoAmIBg.src}) center/cover no-repeat;
           overflow: hidden;
-          display: grid;
-          grid-template-columns: 1fr 1.2fr;
-          gap: 2rem;
+          display: flex;
           align-items: center;
+          justify-content: center;
           padding: 6rem 4vw;
         }
 
         .pc-who-inner {
           display: grid;
-          grid-template-columns: 1fr 1.2fr;
+          grid-template-columns: 5fr 7fr;
           gap: 2rem;
           align-items: center;
           width: 100%;
@@ -908,203 +644,839 @@ export function Portfolio({ data }: PortfolioProps) {
           z-index: 2;
         }
 
-        .pc-who-frames {
-          display: flex;
-          flex-direction: column;
-          gap: 1.25rem;
-          position: relative;
-          z-index: 2;
+        .pc-who-content { position: relative; z-index: 10; padding-left: 1rem; }
+
+        .pc-who-title {
+          font-family: 'Comic Sans MS', cursive, sans-serif;
+          font-size: clamp(2.5rem, 5vw, 4rem);
+          font-weight: 700;
+          color: #745903;
+          transform: rotate(-2deg);
+          margin-bottom: 2rem;
+          line-height: 1.1;
         }
 
-        .pc-who-frame {
-          position: relative;
-          width: 100%;
-          max-width: 340px;
-          aspect-ratio: 4 / 3;
-          cursor: pointer;
-          border-radius: 12px;
-          overflow: hidden;
-          transition: transform .3s ease, box-shadow .3s ease;
-          box-shadow: 0 8px 24px rgba(72, 44, 19, .12);
+        .pc-who-text {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: .875rem;
+          line-height: 1.8;
+          color: #4d463b;
+          text-transform: uppercase;
+          letter-spacing: .12em;
+          text-align: justify;
+          max-width: 28rem;
         }
 
-        .pc-who-frame:hover {
-          transform: translateY(-3px) rotate(-1deg);
-          box-shadow: 0 14px 32px rgba(72, 44, 19, .18);
-        }
+        .pc-who-photos { position: relative; height: 600px; margin-top: 3rem; }
 
-        .pc-who-frame:nth-child(2) {
-          align-self: flex-end;
-          transform: rotate(2deg);
-        }
-
-        .pc-who-frame:nth-child(2):hover {
-          transform: rotate(0deg) translateY(-3px);
-        }
-
-        .pc-who-frame-bg {
+        .pc-who-doodle {
           position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          pointer-events: none;
-          z-index: 1;
+          top: 0;
+          right: 2rem;
+          width: 80px;
+          height: 80px;
+          z-index: 30;
+          transform: rotate(12deg);
+          filter: drop-shadow(2px 2px 4px rgba(0,0,0,.15));
+          opacity: .85;
         }
 
-        .pc-who-frame-photo {
+        .pc-who-torn-paper {
           position: absolute;
-          inset: 12%;
-          width: 76%;
-          height: 76%;
-          object-fit: cover;
-          border-radius: 8px;
-          z-index: 2;
-          box-shadow: 0 2px 8px rgba(0,0,0,.15);
+          background-size: cover;
+          background-position: center;
+          box-shadow: 2px 2px 10px rgba(0,0,0,.12);
         }
 
-        .pc-who-frame-placeholder {
+        .pc-who-torn-green {
+          bottom: 0;
+          left: 0;
+          width: 380px;
+          height: 480px;
+          transform: rotate(6deg);
+          z-index: 20;
+          background-color: #7a9e7e;
+          background-image:
+            radial-gradient(ellipse at 20% 30%, rgba(255,255,255,.15) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 70%, rgba(0,0,0,.08) 0%, transparent 50%);
+          clip-path: polygon(
+            2% 0%, 5% 1%, 8% 0%, 12% 2%, 15% 0%, 18% 1%, 22% 0%, 25% 2%, 28% 0%,
+            32% 1%, 35% 0%, 38% 2%, 42% 0%, 45% 1%, 48% 0%, 52% 2%, 55% 0%, 58% 1%,
+            62% 0%, 65% 2%, 68% 0%, 72% 1%, 75% 0%, 78% 2%, 82% 0%, 85% 1%, 88% 0%,
+            92% 2%, 95% 0%, 98% 1%, 100% 3%,
+            100% 5%, 99% 8%, 100% 12%, 99% 15%, 100% 18%, 99% 22%, 100% 25%, 99% 28%,
+            100% 32%, 99% 35%, 100% 38%, 99% 42%, 100% 45%, 99% 48%, 100% 52%, 99% 55%,
+            100% 58%, 99% 62%, 100% 65%, 99% 68%, 100% 72%, 99% 75%, 100% 78%, 99% 82%,
+            100% 85%, 99% 88%, 100% 92%, 99% 95%, 100% 97%,
+            98% 100%, 95% 99%, 92% 100%, 88% 99%, 85% 100%, 82% 99%, 78% 100%, 75% 99%,
+            72% 100%, 68% 99%, 65% 100%, 62% 99%, 58% 100%, 55% 99%, 52% 100%, 48% 99%,
+            45% 100%, 42% 99%, 38% 100%, 35% 99%, 32% 100%, 28% 99%, 25% 100%, 22% 99%,
+            18% 100%, 15% 99%, 12% 100%, 8% 99%, 5% 100%, 2% 99%, 0% 97%,
+            0% 95%, 1% 92%, 0% 88%, 1% 85%, 0% 82%, 1% 78%, 0% 75%, 1% 72%,
+            0% 68%, 1% 65%, 0% 62%, 1% 58%, 0% 55%, 1% 52%, 0% 48%, 1% 45%,
+            0% 42%, 1% 38%, 0% 35%, 1% 32%, 0% 28%, 1% 25%, 0% 22%, 1% 18%,
+            0% 15%, 1% 12%, 0% 8%, 1% 5%, 0% 3%
+          );
+        }
+
+        .pc-who-torn-chevron {
+          bottom: 2rem;
+          right: -2rem;
+          width: 340px;
+          height: 440px;
+          transform: rotate(-3deg);
+          z-index: 10;
+          background-color: #f5e6c8;
+          background-image:
+            repeating-linear-gradient(135deg, transparent, transparent 20px, rgba(200, 170, 100, .3) 20px, rgba(200, 170, 100, .3) 40px),
+            repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(220, 190, 120, .25) 20px, rgba(220, 190, 120, .25) 40px);
+          clip-path: polygon(
+            3% 0%, 6% 2%, 10% 0%, 14% 1%, 18% 0%, 22% 2%, 26% 0%, 30% 1%, 34% 0%,
+            38% 2%, 42% 0%, 46% 1%, 50% 0%, 54% 2%, 58% 0%, 62% 1%, 66% 0%, 70% 2%,
+            74% 0%, 78% 1%, 82% 0%, 86% 2%, 90% 0%, 94% 1%, 97% 0%, 100% 2%,
+            100% 6%, 99% 10%, 100% 14%, 99% 18%, 100% 22%, 99% 26%, 100% 30%, 99% 34%,
+            100% 38%, 99% 42%, 100% 46%, 99% 50%, 100% 54%, 99% 58%, 100% 62%, 99% 66%,
+            100% 70%, 99% 74%, 100% 78%, 99% 82%, 100% 86%, 99% 90%, 100% 94%, 99% 97%,
+            97% 100%, 94% 99%, 90% 100%, 86% 99%, 82% 100%, 78% 99%, 74% 100%, 70% 99%,
+            66% 100%, 62% 99%, 58% 100%, 54% 99%, 50% 100%, 46% 99%, 42% 100%, 38% 99%,
+            34% 100%, 30% 99%, 26% 100%, 22% 99%, 18% 100%, 14% 99%, 10% 100%, 6% 99%,
+            3% 100%, 0% 98%,
+            0% 94%, 1% 90%, 0% 86%, 1% 82%, 0% 78%, 1% 74%, 0% 70%, 1% 66%,
+            0% 62%, 1% 58%, 0% 54%, 1% 50%, 0% 46%, 1% 42%, 0% 38%, 1% 34%,
+            0% 30%, 1% 26%, 0% 22%, 1% 18%, 0% 14%, 1% 10%, 0% 6%, 1% 2%
+          );
+        }
+
+        .pc-who-polaroid {
           position: absolute;
-          inset: 12%;
-          width: 76%;
-          height: 76%;
-          z-index: 2;
+          top: 45%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotate(2deg);
+          background: #fff;
+          padding: 12px 12px 48px 12px;
+          box-shadow: 0 10px 25px rgba(0,0,0,.15);
+        }
+
+        .pc-who-torn-chevron .pc-who-polaroid {
+          top: 50%;
+          transform: translate(-50%, -50%) rotate(-3deg);
+        }
+
+        .pc-who-polaroid-img { width: 280px; height: 220px; object-fit: cover; display: block; }
+        .pc-who-torn-chevron .pc-who-polaroid-img { width: 260px; height: 200px; }
+
+        .pc-who-polaroid-placeholder {
+          width: 280px;
+          height: 220px;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          background: rgba(255,255,255,.3);
+          background: rgba(255,255,255,.5);
           backdrop-filter: blur(4px);
-          border-radius: 8px;
-          border: 2px dashed rgba(211, 18, 27, .3);
-          color: rgba(211, 18, 27, .5);
+          border: 2px dashed rgba(90, 66, 0, .3);
+          color: rgba(90, 66, 0, .5);
           font-size: .75rem;
           font-weight: 600;
           letter-spacing: .06em;
-          transition: background .2s;
+          gap: .5rem;
         }
 
-        .pc-who-frame-placeholder:hover {
-          background: rgba(255,255,255,.5);
-        }
-
-        .pc-who-frame-placeholder svg {
-          width: 32px;
-          height: 32px;
-          margin-bottom: .5rem;
-          opacity: .6;
-        }
-
-        .pc-who-content {
-          position: relative;
-          z-index: 2;
-        }
+        .pc-who-torn-chevron .pc-who-polaroid-placeholder { width: 260px; height: 200px; }
+        .pc-who-polaroid-placeholder svg { width: 32px; height: 32px; opacity: .6; }
 
         .pc-who-section::after {
           content: '';
           position: absolute;
           inset: 0;
-          background: linear-gradient(90deg, rgba(255,250,241,.7) 0%, rgba(255,250,241,.3) 50%, transparent 70%);
+          background: linear-gradient(90deg, rgba(246,239,225,.8) 0%, rgba(246,239,225,.4) 40%, transparent 60%);
           pointer-events: none;
           z-index: 1;
         }
 
-        .pc-who-section .pc-section-title {
-          font-size: clamp(2rem, 5vw, 3.5rem);
-        }
-
-        .pc-who-text {
-          font-size: .95rem;
-          line-height: 1.9;
-          color: rgba(39, 26, 18, .72);
-          max-width: 52ch;
-        }
-
-        /* Staggered reveal for Who I Am inner elements */
-        .pc-who-frames,
-        .pc-who-content {
+        .pc-who-content,
+        .pc-who-photos {
           opacity: 0;
           transform: translateY(32px);
           transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1);
         }
 
-        .pc-who-section.visible .pc-who-frames {
-          opacity: 1;
-          transform: translateY(0);
-        }
+        .pc-who-section.visible .pc-who-content { opacity: 1; transform: translateY(0); }
+        .pc-who-section.visible .pc-who-photos { opacity: 1; transform: translateY(0); transition-delay: .14s; }
 
-        .pc-who-section.visible .pc-who-content {
-          opacity: 1;
-          transform: translateY(0);
-          transition-delay: .14s;
-        }
-
-        .pc-who-content .pc-section-label,
-        .pc-who-content .pc-section-title,
-        .pc-who-content .pc-section-rule,
+        .pc-who-content .pc-who-title,
         .pc-who-content .pc-who-text {
           opacity: 0;
           transform: translateY(14px);
           transition: opacity .5s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1);
         }
 
-        .pc-who-section.visible .pc-who-content .pc-section-label {
-          opacity: 1;
-          transform: translateY(0);
-          transition-delay: .2s;
-        }
+        .pc-who-section.visible .pc-who-content .pc-who-title { opacity: 1; transform: translateY(0) rotate(-2deg); transition-delay: .2s; }
+        .pc-who-section.visible .pc-who-content .pc-who-text { opacity: 1; transform: translateY(0); transition-delay: .28s; }
 
-        .pc-who-section.visible .pc-who-content .pc-section-title {
-          opacity: 1;
-          transform: translateY(0);
-          transition-delay: .28s;
-        }
-
-        .pc-who-section.visible .pc-who-content .pc-section-rule {
-          opacity: 1;
-          transform: translateY(0);
-          transition-delay: .36s;
-        }
-
-        .pc-who-section.visible .pc-who-content .pc-who-text {
-          opacity: 1;
-          transform: translateY(0);
-          transition-delay: .44s;
-        }
-
-        .pc-who-frames .pc-who-frame {
+        .pc-who-torn-paper {
           opacity: 0;
           transform: translateY(20px) scale(.96);
-          transition: opacity .5s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+          transition: opacity .5s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1);
         }
 
-        .pc-who-section.visible .pc-who-frames .pc-who-frame {
-          opacity: 1;
-          transform: translateY(0) scale(1);
+        .pc-who-section.visible .pc-who-torn-green { opacity: 1; transform: rotate(6deg); transition-delay: .04s; }
+        .pc-who-section.visible .pc-who-torn-chevron { opacity: 1; transform: rotate(-3deg); transition-delay: .12s; }
+
+        .pc-who-doodle { opacity: 0; transition: opacity .5s cubic-bezier(.2,.8,.2,1); }
+        .pc-who-section.visible .pc-who-doodle { opacity: .85; transition-delay: .3s; }
+
+        /* SKILLS SECTION */
+        .pc-skills-section {
+          position: relative;
+          min-height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 6rem 4vw;
+          overflow: hidden;
         }
 
-        .pc-who-section.visible .pc-who-frames .pc-who-frame:nth-child(1) {
-          transition-delay: .04s;
+        .pc-skills-bg {
+          position: absolute;
+          inset: 0;
+          background: #f6efe1;
+          opacity: .4;
+          mix-blend-mode: multiply;
+          background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E");
+          background-size: 200px 200px;
         }
 
-        .pc-who-section.visible .pc-who-frames .pc-who-frame:nth-child(2) {
-          transition-delay: .12s;
-          transform: translateY(0) scale(1) rotate(2deg);
+        .pc-skills-inner {
+          position: relative;
+          z-index: 10;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: center;
+          gap: 3rem;
+          max-width: 1200px;
+          width: 100%;
         }
 
-        @media(max-width:860px){
-          .pc-who-section{grid-template-columns:1fr;gap:1.5rem}
-          .pc-who-frame{max-width:280px}
-          .pc-who-frames{align-items:center}
-          .pc-who-frame:nth-child(2){align-self:center}
-          .pc-who-section::after{background:linear-gradient(180deg,rgba(255,250,241,.8),rgba(255,250,241,.4))}
+        .pc-skills-left {
+          flex: 0 0 42%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          position: relative;
+          z-index: 20;
         }
 
-        .pc-about-grid {
-          display: grid;
-          grid-template-columns: minmax(0, 1.4fr) minmax(260px, .9fr);
-          gap: 1.5rem;
-          align-items: start;
+        .pc-skills-title {
+          font-family: 'Bricolage Grotesque', sans-serif;
+          font-size: clamp(4rem, 10vw, 8rem);
+          font-weight: 800;
+          line-height: .8;
+          color: #c8102e;
+          transform: rotate(-6deg);
+          margin-right: -3rem;
+          margin-bottom: 2rem;
+          text-shadow: 2px 2px 0px rgba(0,0,0,.2);
+          position: relative;
+          z-index: 30;
+        }
+
+        .pc-skills-avatar {
+          width: 280px;
+          height: 320px;
+          transform: rotate(3deg);
+          position: relative;
+          z-index: 20;
+          filter: drop-shadow(8px 12px 16px rgba(0,0,0,.25));
+          margin-top: -4rem;
+          overflow: hidden;
+          border-radius: 20px;
+          background: rgba(255,255,255,.3);
+        }
+
+        .pc-skills-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .pc-skills-avatar-placeholder {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: rgba(90, 66, 0, .3);
+        }
+
+        .pc-skills-avatar-placeholder svg { width: 80px; height: 80px; }
+
+        .pc-skills-right {
+          flex: 0 0 58%;
+          max-width: 600px;
+          position: relative;
+          z-index: 10;
+        }
+
+        .pc-skills-card {
+          position: relative;
+          background: #fff;
+          padding: clamp(2rem, 4vw, 4rem);
+          transform: rotate(1deg);
+          filter: drop-shadow(8px 12px 16px rgba(0,0,0,.25));
+          clip-path: polygon(
+            1% 2%, 3% 0%, 6% 2%, 10% 0%, 14% 1%, 18% 0%, 22% 2%, 26% 0%, 30% 1%,
+            34% 0%, 38% 2%, 42% 0%, 46% 1%, 50% 0%, 54% 2%, 58% 0%, 62% 1%, 66% 0%,
+            70% 2%, 74% 0%, 78% 1%, 82% 0%, 86% 2%, 90% 0%, 94% 1%, 97% 0%, 99% 2%,
+            100% 4%, 99% 8%, 100% 12%, 99% 16%, 100% 20%, 99% 24%, 100% 28%, 99% 32%,
+            100% 36%, 99% 40%, 100% 44%, 99% 48%, 100% 52%, 99% 56%, 100% 60%, 99% 64%,
+            100% 68%, 99% 72%, 100% 76%, 99% 80%, 100% 84%, 99% 88%, 100% 92%, 99% 96%,
+            98% 100%, 94% 99%, 90% 100%, 86% 99%, 82% 100%, 78% 99%, 74% 100%, 70% 99%,
+            66% 100%, 62% 99%, 58% 100%, 54% 99%, 50% 100%, 46% 99%, 42% 100%, 38% 99%,
+            34% 100%, 30% 99%, 26% 100%, 22% 99%, 18% 100%, 14% 99%, 10% 100%, 6% 99%,
+            2% 100%, 0% 97%,
+            1% 93%, 0% 89%, 1% 85%, 0% 81%, 1% 77%, 0% 73%, 1% 69%, 0% 65%,
+            1% 61%, 0% 57%, 1% 53%, 0% 49%, 1% 45%, 0% 41%, 1% 37%, 0% 33%,
+            1% 29%, 0% 25%, 1% 21%, 0% 17%, 1% 13%, 0% 9%, 1% 5%, 0% 3%
+          );
+        }
+
+        .pc-skills-card-bg {
+          position: absolute;
+          inset: 0;
+          background: #f6efe1;
+          opacity: .5;
+          background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.1'/%3E%3C/svg%3E");
+          background-size: 100px 100px;
+        }
+
+        .pc-skills-card-content { position: relative; z-index: 10; text-align: center; }
+
+        .pc-skills-card-title {
+          font-family: 'Bricolage Grotesque', sans-serif;
+          font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+          font-weight: 600;
+          color: #1c1c1a;
+          letter-spacing: .05em;
+          text-transform: uppercase;
+          margin-bottom: 1.5rem;
+        }
+
+        .pc-skills-card-text {
+          font-family: 'Karla', sans-serif;
+          font-size: 1rem;
+          line-height: 1.7;
+          color: #4d463b;
+          text-transform: uppercase;
+          letter-spacing: .08em;
+          margin-bottom: 1.5rem;
+        }
+
+        .pc-skills-doodle {
+          position: absolute;
+          bottom: -3rem;
+          right: -1.5rem;
+          width: 100px;
+          height: 100px;
+          transform: rotate(-12deg);
+          z-index: 30;
+          filter: drop-shadow(4px 4px 0px rgba(0,0,0,.1));
+        }
+
+        /* PROJECT SECTION */
+        .pc-project-section {
+          position: relative;
+          width: 100vw;
+          margin-left: calc(-50vw + 50%);
+          height: 100vh;
+          overflow: hidden;
+          background: #f2f1eb;
+        }
+
+        .pc-project-bg {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+        }
+
+        .pc-project-bg-img {
+          position: absolute;
+          width: 75vw;
+          height: auto;
+          top: -30%;
+          left: 15%;
+          transform: rotate(-90deg);
+          transform-origin: center center;
+          opacity: .9;
+        }
+
+        .pc-project-white-card {
+          position: absolute;
+          width: 42vw;
+          max-width: 811px;
+          left: 49%;
+          top: 12%;
+          z-index: 2;
+        }
+
+        .pc-project-white-card-img {
+          width: 100%;
+          height: auto;
+          filter: drop-shadow(0 8px 24px rgba(0,0,0,.12));
+        }
+
+        .pc-project-photo-container {
+          position: absolute;
+          width: 26vw;
+          max-width: 506px;
+          left: 57%;
+          top: 20%;
+          z-index: 3;
+        }
+
+        .pc-project-photo-clip {
+          width: 100%;
+          aspect-ratio: 4 / 5;
+          overflow: hidden;
+        }
+
+        .pc-project-photo-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .pc-project-photo-placeholder {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          background: rgba(255,255,255,.5);
+          border: 2px dashed rgba(120, 93, 43, .3);
+          color: rgba(120, 93, 43, .5);
+          font-size: .75rem;
+          font-weight: 600;
+          gap: .5rem;
+        }
+
+        .pc-project-photo-placeholder svg {
+          width: 48px;
+          height: 48px;
+          opacity: .5;
+        }
+
+        .pc-project-deco {
+          position: absolute;
+          z-index: 5;
+          pointer-events: none;
+        }
+
+        .pc-project-deco img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          filter: drop-shadow(2px 4px 6px rgba(0,0,0,.1));
+        }
+
+        .pc-project-whale {
+          width: 15vw;
+          max-width: 295px;
+          left: 79%;
+          top: 6%;
+        }
+
+        .pc-project-panda {
+          width: 15vw;
+          max-width: 282px;
+          left: 47%;
+          top: 66%;
+        }
+
+        .pc-project-heart {
+          width: 13vw;
+          max-width: 242px;
+          left: 81%;
+          top: 70%;
+        }
+
+        .pc-project-text-group {
+          position: absolute;
+          left: 9%;
+          top: 24%;
+          z-index: 10;
+        }
+
+        .pc-project-subtitle {
+          font-family: 'Bricolage Grotesque', sans-serif;
+          font-size: clamp(5rem, 12vw, 11rem);
+          font-weight: 800;
+          color: #4d4d4d;
+          text-transform: uppercase;
+          line-height: .85;
+          margin: 0;
+        }
+
+        .pc-project-title {
+          font-family: 'Bricolage Grotesque', sans-serif;
+          font-size: clamp(5rem, 12vw, 11rem);
+          font-weight: 800;
+          color: #785d2b;
+          text-transform: uppercase;
+          line-height: .85;
+          margin: 0;
+        }
+
+        .pc-project-desc {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: clamp(.7rem, 1.2vw, 1rem);
+          line-height: 1.7;
+          color: #4d4d4d;
+          text-transform: uppercase;
+          letter-spacing: .06em;
+          max-width: 32rem;
+          margin-top: 2rem;
+        }
+
+        @media (max-width: 980px) {
+          .pc-project-section {
+            height: auto;
+            min-height: 100vh;
+            padding: 4rem 2rem;
+          }
+
+          .pc-project-bg-img {
+            width: 100vw;
+            top: 0;
+            left: 0;
+            transform: none;
+          }
+
+          .pc-project-white-card {
+            left: 5%;
+            top: 5%;
+            width: 90%;
+          }
+
+          .pc-project-photo-container {
+            left: 15%;
+            top: 15%;
+            width: 70%;
+          }
+
+          .pc-project-text-group {
+            position: relative;
+            left: auto;
+            top: auto;
+            padding-top: 2rem;
+          }
+
+          .pc-project-deco {
+            display: none;
+          }
+        }
+
+        /* SECOND PROJECT LAYOUT */
+        .pc-project-section-2 {
+          background: #f2f1eb;
+        }
+
+        .pc-project-2-title {
+          position: absolute;
+          left: 5.6%;
+          top: 10%;
+          z-index: 10;
+        }
+
+        .pc-project-2-title-text {
+          font-family: 'Bricolage Grotesque', sans-serif;
+          font-size: clamp(4rem, 9vw, 9rem);
+          font-weight: 700;
+          color: #4a646d;
+          line-height: .88;
+          letter-spacing: -.04em;
+          display: block;
+          max-width: 600px;
+        }
+
+        .pc-project-2-desc {
+          position: absolute;
+          right: 5%;
+          top: 10%;
+          width: 30%;
+          max-width: 350px;
+          z-index: 10;
+        }
+
+        .pc-project-2-desc p {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: clamp(.7rem, 1.1vw, .9rem);
+          line-height: 1.7;
+          color: #4d4d4d;
+          text-transform: uppercase;
+          letter-spacing: .06em;
+          margin: 0;
+        }
+
+        .pc-project-2-blue-mesh {
+          position: absolute;
+          width: 34vw;
+          max-width: 652px;
+          left: 25%;
+          top: 33%;
+          transform: rotate(31.6deg);
+          z-index: 2;
+        }
+
+        .pc-project-2-blue-mesh img {
+          width: 100%;
+          height: auto;
+          filter: drop-shadow(0 4px 12px rgba(0,0,0,.1));
+        }
+
+        .pc-project-2-yellow-memo {
+          position: absolute;
+          width: 16vw;
+          max-width: 312px;
+          left: 7%;
+          top: 45%;
+          transform: rotate(-6deg);
+          z-index: 3;
+        }
+
+        .pc-project-2-yellow-memo img {
+          width: 100%;
+          height: auto;
+          filter: drop-shadow(0 4px 12px rgba(0,0,0,.1));
+        }
+
+        .pc-project-2-polaroid-1 {
+          position: absolute;
+          width: 16vw;
+          max-width: 312px;
+          left: 7%;
+          top: 46%;
+          transform: rotate(-6deg);
+          z-index: 4;
+        }
+
+        .pc-project-2-polaroid-2 {
+          position: absolute;
+          width: 16vw;
+          max-width: 312px;
+          left: 33%;
+          top: 48%;
+          transform: rotate(10.8deg);
+          z-index: 4;
+        }
+
+        .pc-project-2-cutout {
+          position: absolute;
+          width: 40vw;
+          max-width: 770px;
+          right: 5%;
+          top: 30%;
+          z-index: 5;
+        }
+
+        .pc-project-2-cutout img {
+          width: 100%;
+          height: auto;
+          filter: drop-shadow(4px 8px 12px rgba(0,0,0,.12));
+        }
+
+        .pc-project-2-swan {
+          width: 13vw;
+          max-width: 241px;
+          left: 16%;
+          bottom: 10%;
+        }
+
+        .pc-project-2-rabbit {
+          width: 10vw;
+          max-width: 192px;
+          left: 49%;
+          top: 35%;
+        }
+
+        @media (max-width: 980px) {
+          .pc-project-2-title {
+            position: relative;
+            left: auto;
+            top: auto;
+            padding: 2rem;
+          }
+
+          .pc-project-2-desc {
+            position: relative;
+            right: auto;
+            top: auto;
+            width: 100%;
+            padding: 0 2rem;
+          }
+
+          .pc-project-2-blue-mesh,
+          .pc-project-2-yellow-memo,
+          .pc-project-2-polaroid-1,
+          .pc-project-2-polaroid-2,
+          .pc-project-2-cutout {
+            position: relative;
+            left: auto;
+            top: auto;
+            transform: none;
+            width: 80%;
+            margin: 1rem auto;
+          }
+        }
+
+        /* THIRD PROJECT LAYOUT */
+        .pc-project-section-3 {
+          background: #f2f1eb;
+        }
+
+        .pc-project-3-lined-paper {
+          position: absolute;
+          width: 76vw;
+          max-width: 1467px;
+          left: -10%;
+          top: -25%;
+          z-index: 1;
+        }
+
+        .pc-project-3-lined-paper img {
+          width: 100%;
+          height: auto;
+        }
+
+        .pc-project-3-brown-cardboard {
+          position: absolute;
+          width: 63vw;
+          max-width: 1211px;
+          right: 0;
+          top: 0;
+          z-index: 2;
+        }
+
+        .pc-project-3-brown-cardboard img {
+          width: 100%;
+          height: auto;
+        }
+
+        .pc-project-3-yellow-memo {
+          position: absolute;
+          width: 37vw;
+          max-width: 706px;
+          left: 40%;
+          top: 36%;
+          transform: rotate(9.5deg);
+          z-index: 3;
+        }
+
+        .pc-project-3-yellow-memo img {
+          width: 100%;
+          height: auto;
+          filter: drop-shadow(0 4px 12px rgba(0,0,0,.1));
+        }
+
+        .pc-project-3-polaroid-1 {
+          position: absolute;
+          width: 18vw;
+          max-width: 353px;
+          left: 47%;
+          top: 49%;
+          transform: rotate(3.9deg);
+          z-index: 4;
+        }
+
+        .pc-project-3-polaroid-2 {
+          position: absolute;
+          width: 23vw;
+          max-width: 446px;
+          left: 68%;
+          top: 14%;
+          transform: rotate(-6.1deg);
+          z-index: 4;
+        }
+
+        .pc-project-3-cutout {
+          position: absolute;
+          width: 15vw;
+          max-width: 285px;
+          right: 5%;
+          top: 58%;
+          z-index: 5;
+        }
+
+        .pc-project-3-cutout img {
+          width: 100%;
+          height: auto;
+          filter: drop-shadow(4px 8px 12px rgba(0,0,0,.12));
+        }
+
+        .pc-project-3-blue-washi {
+          width: 9vw;
+          max-width: 166px;
+          left: 47%;
+          top: 35%;
+          transform: rotate(82deg);
+        }
+
+        .pc-project-3-red-washi {
+          width: 7vw;
+          max-width: 142px;
+          right: 12%;
+          bottom: 10%;
+          transform: rotate(10deg);
+        }
+
+        .pc-project-3-text-group {
+          position: absolute;
+          left: 5.6%;
+          top: 25%;
+          z-index: 10;
+          max-width: 500px;
+        }
+
+        .pc-project-3-desc {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: clamp(.7rem, 1.1vw, .9rem);
+          line-height: 1.7;
+          color: #4d4d4d;
+          text-transform: uppercase;
+          letter-spacing: .06em;
+          margin: 0 0 2rem;
+        }
+
+        .pc-project-3-title {
+          font-family: 'Bricolage Grotesque', sans-serif;
+          font-size: clamp(4rem, 9vw, 9rem);
+          font-weight: 700;
+          color: #734e0a;
+          line-height: .88;
+          letter-spacing: -.04em;
+          margin: 0;
+        }
+
+        @media (max-width: 980px) {
+          .pc-project-3-lined-paper,
+          .pc-project-3-brown-cardboard,
+          .pc-project-3-yellow-memo,
+          .pc-project-3-polaroid-1,
+          .pc-project-3-polaroid-2,
+          .pc-project-3-cutout {
+            position: relative;
+            left: auto;
+            top: auto;
+            right: auto;
+            transform: none;
+            width: 80%;
+            margin: 1rem auto;
+          }
+
+          .pc-project-3-text-group {
+            position: relative;
+            left: auto;
+            top: auto;
+            padding: 2rem;
+          }
         }
 
         .pc-text {
@@ -1114,40 +1486,7 @@ export function Portfolio({ data }: PortfolioProps) {
           max-width: 62ch;
         }
 
-        .pc-stat-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: .8rem;
-        }
-
-        .pc-stat {
-          background: rgba(210, 18, 27, .05);
-          border: 1px solid rgba(210, 18, 27, .08);
-          border-radius: 18px;
-          padding: 1rem;
-          min-height: 110px;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-        }
-
-        .pc-stat-value {
-          font-size: 1.55rem;
-          font-weight: 800;
-          line-height: 1;
-          color: #271a12;
-        }
-
-        .pc-stat-label {
-          color: rgba(39, 26, 18, .46);
-          margin-top: .35rem;
-        }
-
-        .pc-chip-grid {
-          display: flex;
-          flex-wrap: wrap;
-          gap: .65rem;
-        }
+        .pc-chip-grid { display: flex; flex-wrap: wrap; gap: .65rem; }
 
         .pc-chip {
           padding: .7rem .95rem;
@@ -1171,24 +1510,9 @@ export function Portfolio({ data }: PortfolioProps) {
           box-shadow: 0 8px 22px rgba(72, 44, 19, .05);
         }
 
-        .pc-note .pc-mini-label {
-          position: static;
-          display: block;
-          margin-bottom: .65rem;
-        }
-
-        .pc-note-title {
-          margin: 0;
-          font-size: 1.05rem;
-          line-height: 1.25;
-        }
-
-        .pc-note-desc {
-          margin: .55rem 0 0;
-          color: rgba(39, 26, 18, .68);
-          font-size: .9rem;
-          line-height: 1.7;
-        }
+        .pc-note .pc-mini-label { position: static; display: block; margin-bottom: .65rem; }
+        .pc-note-title { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+        .pc-note-desc { margin: .55rem 0 0; color: rgba(39, 26, 18, .68); font-size: .9rem; line-height: 1.7; }
 
         .pc-contact-grid {
           display: grid;
@@ -1197,10 +1521,7 @@ export function Portfolio({ data }: PortfolioProps) {
           align-items: start;
         }
 
-        .pc-contact-list {
-          display: grid;
-          gap: .85rem;
-        }
+        .pc-contact-list { display: grid; gap: .85rem; }
 
         .pc-contact-row {
           display: flex;
@@ -1223,12 +1544,7 @@ export function Portfolio({ data }: PortfolioProps) {
           flex: 0 0 auto;
         }
 
-        .pc-contact-value {
-          letter-spacing: .03em;
-          font-size: .72rem;
-          color: rgba(39, 26, 18, .56);
-          margin-top: .2rem;
-        }
+        .pc-contact-value { letter-spacing: .03em; font-size: .72rem; color: rgba(39, 26, 18, .56); margin-top: .2rem; }
 
         .pc-social {
           display: flex;
@@ -1269,9 +1585,7 @@ export function Portfolio({ data }: PortfolioProps) {
           gap: 1rem;
         }
 
-        .pc-footer-note {
-          color: rgba(39, 26, 18, .38);
-        }
+        .pc-footer-note { color: rgba(39, 26, 18, .38); }
 
         .pc-reveal {
           opacity: 0;
@@ -1279,16 +1593,10 @@ export function Portfolio({ data }: PortfolioProps) {
           transition: opacity .65s cubic-bezier(.2,.8,.2,1), transform .65s cubic-bezier(.2,.8,.2,1);
         }
 
-        .pc-reveal.visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
+        .pc-reveal.visible { opacity: 1; transform: translateY(0); }
         .pc-reveal.delay-1 { transition-delay: .08s; }
         .pc-reveal.delay-2 { transition-delay: .16s; }
         .pc-reveal.delay-3 { transition-delay: .24s; }
-
-        .pc-spacer { height: 1px; }
 
         @keyframes pc-float {
           0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--pc-rotate)); }
@@ -1311,118 +1619,63 @@ export function Portfolio({ data }: PortfolioProps) {
         }
 
         @media (max-width: 980px) {
-          .pc-about-grid,
-          .pc-contact-grid {
-            grid-template-columns: 1fr;
-          }
+          .pc-contact-grid { grid-template-columns: 1fr; }
+          .pc-timeline { grid-template-columns: 1fr; }
+          .pc-skills-inner { flex-direction: column; gap: 2rem; }
+          .pc-skills-left { flex: none; width: 100%; }
+          .pc-skills-right { flex: none; width: 100%; max-width: 100%; }
+          .pc-skills-title { margin-right: 0; margin-bottom: 1rem; }
+          .pc-skills-avatar { width: 220px; height: 260px; margin-top: 0; }
+          .pc-hero-inner { min-height: 820px; }
+          .pc-polaroid-left { left: 2%; }
+          .pc-polaroid-right { right: 2%; }
+        }
 
-          .pc-timeline {
-            grid-template-columns: 1fr;
-          }
-
-          .pc-hero-inner {
-            min-height: 820px;
-          }
-
-          .pc-polaroid-left {
-            left: 2%;
-          }
-
-          .pc-polaroid-right {
-            right: 2%;
-          }
+        @media (max-width: 860px) {
+          .pc-who-inner { grid-template-columns: 1fr; gap: 2rem; }
+          .pc-who-content { padding-left: 0; text-align: center; }
+          .pc-who-title { transform: rotate(-1deg); }
+          .pc-who-text { max-width: 100%; margin: 0 auto; }
+          .pc-who-photos { height: 400px; }
+          .pc-who-torn-green { width: 280px; height: 350px; left: 5%; }
+          .pc-who-torn-chevron { width: 250px; height: 320px; right: 5%; }
+          .pc-who-polaroid-img { width: 200px; height: 160px; }
+          .pc-who-torn-chevron .pc-who-polaroid-img { width: 180px; height: 140px; }
+          .pc-who-polaroid-placeholder { width: 200px; height: 160px; }
+          .pc-who-torn-chevron .pc-who-polaroid-placeholder { width: 180px; height: 140px; }
+          .pc-who-doodle { width: 60px; height: 60px; right: 1rem; }
         }
 
         @media (max-width: 760px) {
-          .pc-nav {
-            padding: 1rem 1rem;
-          }
-
-          .pc-nav-links {
-            display: none;
-          }
-
-          .pc-hero {
-            padding-top: 5.4rem;
-            min-height: auto;
-          }
-
-          .pc-hero-inner {
-            min-height: 900px;
-          }
-
-          .pc-title {
-            inset: 23% 3% auto;
-            font-size: clamp(5.4rem, 21vw, 9.8rem);
-          }
-
-          .pc-handle {
-            top: .6rem;
-            right: .75rem;
-            font-size: .76rem;
-          }
-
-          .pc-polaroid {
-            width: 176px;
-            padding: 11px 11px 15px;
-          }
-
-          .pc-polaroid-left {
-            top: 10.5%;
-            left: 0.5%;
-          }
-
-          .pc-polaroid-right {
-            top: 42%;
-            right: 0.5%;
-          }
-
-          .pc-center-note {
-            width: min(390px, 88vw);
-            height: 330px;
-            bottom: -8%;
-          }
-
-          .pc-mini-label {
-            bottom: 8%;
-            left: 4%;
-            font-size: .72rem;
-          }
-
-          .pc-social-strip {
-            left: 4%;
-            bottom: 5%;
-            gap: .5rem;
-          }
-
-          .pc-social-pill {
-            width: 38px;
-            height: 38px;
-          }
-
-          .pc-media-sticker {
-            width: 46px;
-            height: 46px;
-          }
-
-          .pc-media-sticker svg {
-            width: 20px;
-            height: 20px;
-          }
-
-          .pc-footer {
-            flex-direction: column;
-            align-items: flex-start;
-          }
+          .pc-nav { padding: 1rem 1rem; }
+          .pc-nav-links { display: none; }
+          .pc-hero { padding-top: 5.4rem; min-height: auto; }
+          .pc-hero-inner { min-height: 900px; }
+          .pc-title { inset: 23% 3% auto; font-size: clamp(5.4rem, 21vw, 9.8rem); }
+          .pc-handle { top: .6rem; right: .75rem; font-size: .76rem; }
+          .pc-polaroid { width: 176px; padding: 11px 11px 15px; }
+          .pc-polaroid-left { top: 10.5%; left: 0.5%; }
+          .pc-polaroid-right { top: 42%; right: 0.5%; }
+          .pc-center-note { width: min(390px, 88vw); height: 330px; bottom: -8%; }
+          .pc-mini-label { bottom: 8%; left: 4%; font-size: .72rem; }
+          .pc-social-strip { left: 4%; bottom: 5%; gap: .5rem; }
+          .pc-social-pill { width: 38px; height: 38px; }
+          .pc-media-sticker { width: 46px; height: 46px; }
+          .pc-media-sticker svg { width: 20px; height: 20px; }
+          .pc-footer { flex-direction: column; align-items: flex-start; }
         }
 
         @media (prefers-reduced-motion: reduce) {
           html { scroll-behavior: auto; }
-          .pc-reveal,
-          .pc-polaroid {
+          *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+          .pc-reveal, .pc-polaroid, .pc-title-letter, .pc-hero-avatar,
+          .pc-who-content, .pc-who-photos, .pc-who-torn-paper, .pc-who-doodle {
             opacity: 1;
             transform: none;
-            animation: none;
           }
         }
       `}</style>
@@ -1433,278 +1686,34 @@ export function Portfolio({ data }: PortfolioProps) {
           <div className="pc-nav-links">
             <a href="#hero">Hero</a>
             <a href="#about">About</a>
-            <a href="#timeline">Work</a>
-            <a href="#contact">Contact</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
           </div>
         </nav>
 
         <main className="pc-shell">
-          <section
-            id="hero"
-            ref={(el) => {
-              heroRef.current = el;
-              sectionRefs.current[0] = el;
-            }}
-            data-section={0}
-            className="pc-hero pc-reveal"
-            style={{
-              background: `url(${paperBackground.src}) center/cover no-repeat`,
-            }}
-          >
-            <div className="pc-hero-inner">
-              <div className="pc-handle">{activeHandle}</div>
-              <div className="pc-title" aria-label="portfolio">
-                {"portfolio".split("").map((ch, i) => {
-                  const dirs = [
-                    { x:-140, y:0, r:-18 },   // p ← trái
-                    { x:0, y:-140, r:14 },     // o ↑ trên
-                    { x:140, y:0, r:16 },      // r → phải
-                    { x:0, y:140, r:-14 },     // t ↓ dưới
-                    { x:-120, y:-100, r:-24 }, // f ↗ góc trên-trái
-                    { x:120, y:-100, r:22 },   // o ↖ góc trên-phải
-                    { x:120, y:100, r:-16 },   // l ↙ góc dưới-phải
-                    { x:-120, y:100, r:20 },   // i ↘ góc dưới-trái
-                    { x:-140, y:40, r:-12 },   // o ← trái lệch
-                  ];
-                  return (
-                    <span
-                      key={`${ch}-${i}`}
-                      className="pc-title-letter"
-                      style={{
-                        transitionDelay: `${i * 55}ms`,
-                        "--pc-lx": `${dirs[i].x}px`,
-                        "--pc-ly": `${dirs[i].y}px`,
-                        "--pc-lr": `${dirs[i].r}deg`,
-                      } as React.CSSProperties}
-                      aria-hidden="true"
-                    >
-                      {ch}
-                    </span>
-                  );
-                })}
-              </div>
+          <HeroSection
+            data={d}
+            heroRef={heroRef}
+            onSectionRef={(el) => { sectionRefs.current[0] = el; }}
+            activeHandle={activeHandle}
+          />
 
-              {mediaIcons.map((icon, index) => (
-                <div
-                  key={icon}
-                  className={`pc-media-sticker pc-media-${icon}`}
-                  aria-hidden="true"
-                  style={{ opacity: index < 3 ? 1 : 0.9 }}
-                >
-                  <MediaIcon type={icon} />
-                </div>
-              ))}
-
-              <Polaroid
-                src={leftHeroImage}
-                title={d.profile.name.split(" ")[0] || "Photo"}
-                subtitle={d.profile.major || "Student life"}
-                rotate={-8}
-                align="left"
-                className="pc-polaroid-left"
-              />
-
-              <Polaroid
-                src={rightHeroImage}
-                title={d.profile.title || "Profile"}
-                subtitle={d.profile.location || "Somewhere"}
-                rotate={11}
-                align="right"
-                className="pc-polaroid-right"
-              />
-
-              <div className="pc-center-note pc-hero-avatar">
-                <div className="pc-cutout">
-                  <img src={centerHeroImage} alt={d.profile.name} />
-                </div>
-              </div>
-
-              <div className="pc-mini-label">{d.profile.name.toUpperCase()}</div>
-              <div className="pc-social-strip" aria-label="Social links">
-                {socialEntries.map(({ key, href }) => (
-                  <a key={key} href={href} target="_blank" rel="noreferrer" className="pc-social-pill" aria-label={key}>
-                    <SocialIcon type={key} />
-                  </a>
-                ))}
-              </div>
-              <div className="pc-mini-badge">handmade collage</div>
-              <div className="pc-marker-note">paper, tape, ink, and a little attitude</div>
-            </div>
-          </section>
-
-          <section
-            id="about"
-            ref={(el) => {
-              sectionRefs.current[1] = el;
-            }}
-            data-section={1}
-            className="pc-who-section"
-          >
-            <div className="pc-who-inner">
-              <div className="pc-who-frames">
-                <div className="pc-who-frame" onClick={() => whoFile1Ref.current?.click()}>
-                  <img src="/assets/canva-frame-1.png" alt="" className="pc-who-frame-bg" />
-                  {whoPhoto1 ? (
-                    <img src={whoPhoto1} alt="" className="pc-who-frame-photo" />
-                  ) : (
-                    <div className="pc-who-frame-placeholder">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                        <rect x="3" y="3" width="18" height="18" rx="4" />
-                        <circle cx="9" cy="9" r="2" />
-                        <path d="M21 15l-5-5L5 21" />
-                      </svg>
-                      Chọn ảnh
-                    </div>
-                  )}
-                  <input ref={whoFile1Ref} type="file" accept="image/*" style={{ display: "none" }} onChange={handleWhoUpload(setWhoPhoto1)} />
-                </div>
-
-                <div className="pc-who-frame" onClick={() => whoFile2Ref.current?.click()}>
-                  <img src="/assets/canva-frame-2.png" alt="" className="pc-who-frame-bg" />
-                  {whoPhoto2 ? (
-                    <img src={whoPhoto2} alt="" className="pc-who-frame-photo" />
-                  ) : (
-                    <div className="pc-who-frame-placeholder">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                        <rect x="3" y="3" width="18" height="18" rx="4" />
-                        <circle cx="9" cy="9" r="2" />
-                        <path d="M21 15l-5-5L5 21" />
-                      </svg>
-                      Chọn ảnh
-                    </div>
-                  )}
-                  <input ref={whoFile2Ref} type="file" accept="image/*" style={{ display: "none" }} onChange={handleWhoUpload(setWhoPhoto2)} />
-                </div>
-              </div>
-
-              <div className="pc-who-content">
-                <div className="pc-section-label">WHO I AM</div>
-                <h2 className="pc-section-title">{d.whoAmI.title}</h2>
-                <div className="pc-section-rule" />
-                <p className="pc-who-text">{d.whoAmI.text}</p>
-              </div>
-            </div>
-          </section>
+          <WhoAmISection
+            data={d}
+            onSectionRef={(el) => { sectionRefs.current[1] = el; }}
+          />
 
           <div
-            ref={(el) => {
-              sectionRefs.current[2] = el;
-            }}
+            ref={(el) => { sectionRefs.current[2] = el; }}
             data-section={2}
             className="pc-content"
           >
             <img ref={decoRef} src="/assets/canva-frame-2.png" alt="" className="pc-content-bg-deco" aria-hidden="true" />
-            <section id="skills" className="pc-card-section">
-              <div className="pc-section-label">{sections[0].label}</div>
-              <h2 className="pc-section-title">{sections[0].title}</h2>
-              <div className="pc-section-rule" />
-              <p className="pc-text">{sections[0].description}</p>
-              <div className="pc-chip-grid" style={{ marginTop: "1.1rem" }}>
-                {d.skills.map((skill) => (
-                  <span key={skill} className="pc-chip">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </section>
-
-            <section id="timeline" className="pc-card-section">
-              <div className="pc-section-label">{sections[1].label}</div>
-              <h2 className="pc-section-title">{sections[1].title}</h2>
-              <div className="pc-section-rule" />
-              <p className="pc-text">{sections[1].description}</p>
-              <div className="pc-timeline" style={{ marginTop: "1.1rem" }}>
-                {[
-                  ...d.research.map((item) => ({
-                    label: "Research",
-                    title: item.title,
-                    description: item.description,
-                    meta: item.date || "Ongoing",
-                  })),
-                  ...d.activities.map((item) => ({
-                    label: "Activity",
-                    title: item.title,
-                    description: item.description,
-                    meta: item.date || item.role || "Student life",
-                  })),
-                  ...d.experience.map((item) => ({
-                    label: "Experience",
-                    title: item.position,
-                    description: `${item.company} - ${item.description}`,
-                    meta: item.duration,
-                  })),
-                ]
-                  .slice(0, 3)
-                  .map((item, index) => (
-                    <article key={`${item.title}-${index}`} className="pc-note">
-                      <div className="pc-mini-label">{item.label}</div>
-                      <h3 className="pc-note-title">{item.title}</h3>
-                      <p className="pc-note-desc">{item.description}</p>
-                      <div className="pc-timeline-meta" style={{ marginTop: ".9rem", color: "rgba(39, 26, 18, .42)" }}>
-                        {item.meta}
-                      </div>
-                    </article>
-                  ))}
-              </div>
-            </section>
-
-            <section id="contact" className="pc-card-section">
-              <div className="pc-section-label">{sections[2].label}</div>
-              <h2 className="pc-section-title">{sections[2].title}</h2>
-              <div className="pc-section-rule" />
-              <div className="pc-contact-grid">
-                <div>
-                  <p className="pc-text">{sections[2].description}</p>
-                  <div className="pc-chip-grid" style={{ marginBottom: "1rem" }}>
-                    {mediaIcons.map((icon) => (
-                      <span key={icon} className="pc-chip" style={{ display: "inline-flex", alignItems: "center", gap: ".45rem" }}>
-                        <MediaIcon type={icon} />
-                        {icon}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="pc-social">
-                    {socialEntries.map(({ key, href }) => (
-                      <a key={key} href={href} target="_blank" rel="noreferrer">
-                        <SocialIcon type={key} />
-                        <span>{key}</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pc-contact-list">
-                  <div className="pc-contact-row">
-                    <div className="pc-contact-icon">
-                      <SocialIcon type="instagram" />
-                    </div>
-                    <div>
-                      <div className="pc-contact-label">Email</div>
-                      <div className="pc-contact-value">{d.profile.email}</div>
-                    </div>
-                  </div>
-                  <div className="pc-contact-row">
-                    <div className="pc-contact-icon">
-                      <SocialIcon type="tiktok" />
-                    </div>
-                    <div>
-                      <div className="pc-contact-label">Phone</div>
-                      <div className="pc-contact-value">{d.profile.phone}</div>
-                    </div>
-                  </div>
-                  <div className="pc-contact-row">
-                    <div className="pc-contact-icon">
-                      <SocialIcon type="linkedin" />
-                    </div>
-                    <div>
-                      <div className="pc-contact-label">Location</div>
-                      <div className="pc-contact-value">{d.profile.location}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
+            <SkillsSection data={d} description={sections[0].description} />
+            <ProjectSection data={d} index={0} />
+            <ProjectSection data={d} index={1} />
+            <ProjectSection data={d} index={2} />
             <footer className="pc-footer">
               <div className="pc-footer-note">{d.profile.name}</div>
               <div className="pc-footer-note">Handmade collage portfolio theme</div>

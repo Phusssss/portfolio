@@ -15,6 +15,15 @@ export interface PaperCollageData extends BaseSocialMediaData {
     photo1: string;
     photo2: string;
   };
+  projects: {
+    layout: "first" | "second" | "third";
+    title: string;
+    subtitle: string;
+    description: string;
+    image: string;
+    image2: string;
+    cutoutImage: string;
+  }[];
 }
 
 export const defaultData: PaperCollageData = {
@@ -30,6 +39,35 @@ export const defaultData: PaperCollageData = {
     photo1: "",
     photo2: "",
   },
+  projects: [
+    {
+      layout: "first",
+      title: "Project",
+      subtitle: "first",
+      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      image: "",
+      image2: "",
+      cutoutImage: "",
+    },
+    {
+      layout: "second",
+      title: "project",
+      subtitle: "second",
+      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris",
+      image: "",
+      image2: "",
+      cutoutImage: "",
+    },
+    {
+      layout: "third",
+      title: "project",
+      subtitle: "third",
+      description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris",
+      image: "",
+      image2: "",
+      cutoutImage: "",
+    },
+  ],
 };
 
 export type { BaseSocialMediaData as SocialMediaData };

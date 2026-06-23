@@ -17,4 +17,8 @@ export function registerAllThemes() {
     "student-automotive-tech-modern",
     () => import("@/themes/student/automotive-tech-modern").then((m) => m.default)
   );
+  registerTheme(
+    "student-y2k-creative-portfolio",
+    () => import("@/themes/student/y2k-creative-portfolio").then((m) => m.default)
+  );
 }

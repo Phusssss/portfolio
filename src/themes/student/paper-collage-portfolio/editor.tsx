@@ -67,6 +67,7 @@ export function Editor({ data, onChange }: EditorProps) {
     social: { ...defaultData.social, ...(data?.social || {}) },
     heroImages: { ...defaultData.heroImages, ...(data?.heroImages || {}) },
     whoAmI: { ...defaultData.whoAmI, ...(data?.whoAmI || {}) },
+    projects: data?.projects ?? defaultData.projects,
     skills: data?.skills ?? defaultData.skills,
     research: data?.research ?? defaultData.research,
     activities: data?.activities ?? defaultData.activities,
@@ -81,6 +82,8 @@ export function Editor({ data, onChange }: EditorProps) {
     right: useRef<HTMLInputElement>(null),
   };
   const [uploading, setUploading] = useState(false);
+  const [uploadingPhoto1, setUploadingPhoto1] = useState(false);
+  const [uploadingPhoto2, setUploadingPhoto2] = useState(false);
   const [openSections, setOpenSections] = useState<Set<string>>(new Set(["profile"]));
 
   function toggleSection(id: string) {
@@ -332,9 +335,16 @@ export function Editor({ data, onChange }: EditorProps) {
         </div>
         <div>
           <label className="text-sm font-medium">Ảnh 1</label>
-          {d.whoAmI.photo1 && (
-            <img src={d.whoAmI.photo1} alt="" className="w-full h-32 object-cover rounded border mb-2" />
-          )}
+          <div className="relative w-full h-32 rounded border overflow-hidden mb-2 bg-muted">
+            {d.whoAmI.photo1 && (
+              <img src={d.whoAmI.photo1} alt="" className="w-full h-full object-cover" />
+            )}
+            {uploadingPhoto1 && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                <div className="w-8 h-8 border-[3px] border-white/30 border-t-white rounded-full animate-spin" />
+              </div>
+            )}
+          </div>
           <input
             type="file"
             accept="image/*"
@@ -342,14 +352,14 @@ export function Editor({ data, onChange }: EditorProps) {
             onChange={async (e) => {
               const file = e.target.files?.[0];
               if (!file) return;
-              setUploading(true);
+              setUploadingPhoto1(true);
               try {
                 const url = await uploadToCloudinary(file);
                 onChange({ ...d, whoAmI: { ...d.whoAmI, photo1: url } });
               } catch (error) {
                 alert(error instanceof Error ? error.message : "Upload failed.");
               } finally {
-                setUploading(false);
+                setUploadingPhoto1(false);
                 e.target.value = "";
               }
             }}
@@ -357,9 +367,16 @@ export function Editor({ data, onChange }: EditorProps) {
         </div>
         <div>
           <label className="text-sm font-medium">Ảnh 2</label>
-          {d.whoAmI.photo2 && (
-            <img src={d.whoAmI.photo2} alt="" className="w-full h-32 object-cover rounded border mb-2" />
-          )}
+          <div className="relative w-full h-32 rounded border overflow-hidden mb-2 bg-muted">
+            {d.whoAmI.photo2 && (
+              <img src={d.whoAmI.photo2} alt="" className="w-full h-full object-cover" />
+            )}
+            {uploadingPhoto2 && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                <div className="w-8 h-8 border-[3px] border-white/30 border-t-white rounded-full animate-spin" />
+              </div>
+            )}
+          </div>
           <input
             type="file"
             accept="image/*"
@@ -367,19 +384,195 @@ export function Editor({ data, onChange }: EditorProps) {
             onChange={async (e) => {
               const file = e.target.files?.[0];
               if (!file) return;
-              setUploading(true);
+              setUploadingPhoto2(true);
               try {
                 const url = await uploadToCloudinary(file);
                 onChange({ ...d, whoAmI: { ...d.whoAmI, photo2: url } });
               } catch (error) {
                 alert(error instanceof Error ? error.message : "Upload failed.");
               } finally {
-                setUploading(false);
+                setUploadingPhoto2(false);
                 e.target.value = "";
               }
             }}
           />
         </div>
+      </CollapsibleSection>
+
+      <CollapsibleSection
+        id="projects"
+        title="🖼️ Projects"
+        openSections={openSections}
+        onToggle={toggleSection}
+      >
+        {d.projects.map((project, index) => (
+          <div key={index} className="border rounded-lg p-4 space-y-3 mb-4 bg-muted/50">
+            <div className="flex items-center justify-between">
+              <label className="text-sm font-medium">Project {index + 1}</label>
+              {d.projects.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const updated = d.projects.filter((_, i) => i !== index);
+                    onChange({ ...d, projects: updated });
+                  }}
+                  className="text-xs text-destructive hover:underline"
+                >
+                  Xóa
+                </button>
+              )}
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground">Layout</label>
+              <select
+                value={project.layout}
+                onChange={(e) => {
+                  const updated = [...d.projects];
+                  updated[index] = { ...updated[index], layout: e.target.value as "first" | "second" };
+                  onChange({ ...d, projects: updated });
+                }}
+                className="w-full border rounded px-3 py-2 text-sm"
+              >
+                <option value="first">Layout 1 (White Card)</option>
+                <option value="second">Layout 2 (Blue Mesh)</option>
+                <option value="third">Layout 3 (Lined Paper)</option>
+              </select>
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground">Subtitle</label>
+              <Input
+                value={project.subtitle}
+                onChange={(e) => {
+                  const updated = [...d.projects];
+                  updated[index] = { ...updated[index], subtitle: e.target.value };
+                  onChange({ ...d, projects: updated });
+                }}
+              />
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground">Title</label>
+              <Input
+                value={project.title}
+                onChange={(e) => {
+                  const updated = [...d.projects];
+                  updated[index] = { ...updated[index], title: e.target.value };
+                  onChange({ ...d, projects: updated });
+                }}
+              />
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground">Description</label>
+              <Textarea
+                value={project.description}
+                onChange={(e) => {
+                  const updated = [...d.projects];
+                  updated[index] = { ...updated[index], description: e.target.value };
+                  onChange({ ...d, projects: updated });
+                }}
+              />
+            </div>
+            <div>
+              <label className="text-xs text-muted-foreground">Ảnh chính</label>
+              <div className="relative">
+                {project.image && (
+                  <img src={project.image} alt="" className="w-full h-32 object-cover rounded border mb-2" />
+                )}
+              </div>
+              <input
+                type="file"
+                accept="image/*"
+                className="text-sm"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  try {
+                    const url = await uploadToCloudinary(file);
+                    const updated = [...d.projects];
+                    updated[index] = { ...updated[index], image: url };
+                    onChange({ ...d, projects: updated });
+                  } catch (error) {
+                    alert(error instanceof Error ? error.message : "Upload failed.");
+                  } finally {
+                    e.target.value = "";
+                  }
+                }}
+              />
+            </div>
+            {project.layout === "second" && (
+              <>
+                <div>
+                  <label className="text-xs text-muted-foreground">Ảnh 2 (polaroid)</label>
+                  <div className="relative">
+                    {project.image2 && (
+                      <img src={project.image2} alt="" className="w-full h-32 object-cover rounded border mb-2" />
+                    )}
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="text-sm"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      try {
+                        const url = await uploadToCloudinary(file);
+                        const updated = [...d.projects];
+                        updated[index] = { ...updated[index], image2: url };
+                        onChange({ ...d, projects: updated });
+                      } catch (error) {
+                        alert(error instanceof Error ? error.message : "Upload failed.");
+                      } finally {
+                        e.target.value = "";
+                      }
+                    }}
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-muted-foreground">Ảnh cutout (người)</label>
+                  <div className="relative">
+                    {project.cutoutImage && (
+                      <img src={project.cutoutImage} alt="" className="w-full h-32 object-cover rounded border mb-2" />
+                    )}
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="text-sm"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      try {
+                        const url = await uploadToCloudinary(file);
+                        const updated = [...d.projects];
+                        updated[index] = { ...updated[index], cutoutImage: url };
+                        onChange({ ...d, projects: updated });
+                      } catch (error) {
+                        alert(error instanceof Error ? error.message : "Upload failed.");
+                      } finally {
+                        e.target.value = "";
+                      }
+                    }}
+                  />
+                </div>
+              </>
+            )}
+          </div>
+        ))}
+        <button
+          type="button"
+          onClick={() => {
+            onChange({
+              ...d,
+              projects: [
+                ...d.projects,
+                { layout: "first" as const, title: "Project", subtitle: "New", description: "", image: "", image2: "", cutoutImage: "" },
+              ],
+            });
+          }}
+          className="w-full py-2 border border-dashed rounded-lg text-sm text-muted-foreground hover:bg-accent/50 transition-colors"
+        >
+          + Thêm project
+        </button>
       </CollapsibleSection>
 
       <CollapsibleSection
